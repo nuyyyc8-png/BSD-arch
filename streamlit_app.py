@@ -332,7 +332,7 @@ def _predict_scores(current_markets, exclude_event_id=None):
             common += 2
             difference = round(abs(ref_price - price), 3)
             if difference == 0:
-                exact += 2
+                exact += 1
             if difference <= PREDICTION_TOLERANCE:
                 within += 1
         if common < min_common:
