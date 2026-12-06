@@ -289,7 +289,7 @@ if fixtures:
                     except backend.BSDAPIError as exc:
                         st.error(str(exc))
 
-PREDICTION_TOLERANCE = 0.0230      # ±0.65 absolute odds difference (exact odds are included)
+PREDICTION_TOLERANCE = 0.0286      # ±0.65 absolute odds difference (exact odds are included)
 PREDICTION_MIN_COVERAGE = 0.3    # a candidate must share at least half of the reference markets
 
 
@@ -329,7 +329,7 @@ def _predict_scores(current_markets, exclude_event_id=None):
                 price = float(previous["price"])
             except (TypeError, ValueError, KeyError):
                 continue
-            common += 2
+            common += 3
             difference = round(abs(ref_price - price), 3)
             if difference == 0:
                 exact += 3
