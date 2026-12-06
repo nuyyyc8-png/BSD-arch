@@ -329,10 +329,10 @@ def _predict_scores(current_markets, exclude_event_id=None):
                 price = float(previous["price"])
             except (TypeError, ValueError, KeyError):
                 continue
-            common += 2
+            common += 1
             difference = round(abs(ref_price - price), 3)
             if difference == 0:
-                exact += 1
+                exact += 0
             if difference <= PREDICTION_TOLERANCE:
                 within += 1
         if common < min_common:
